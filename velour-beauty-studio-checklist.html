@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velour Beauty Studio — Toronto Launch Checklist</title>
+  <style>
+    :root {
+      --blush:     #f4c6cc;
+      --rose:      #c9707a;
+      --deep-rose: #8b3a42;
+      --cream:     #fdf6f0;
+      --sand:      #e8d8c4;
+      --charcoal:  #2e2a28;
+      --muted:     #7a6e68;
+      --white:     #ffffff;
+      --shadow:    rgba(139, 58, 66, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, var(--deep-rose) 0%, var(--rose) 60%, var(--blush) 100%);
+      padding: 60px 40px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .logo-line {
+      font-family: 'Georgia', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: normal;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+    }
+
+    header h1 em {
+      font-style: italic;
+      font-size: 3.4rem;
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .badge-row {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 50px 24px 80px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .progress-summary {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      color: var(--rose);
+      font-weight: normal;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--sand);
+    }
+
+    .section-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--deep-rose), var(--rose));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--deep-rose);
+    }
+
+    .section-count {
+      margin-left: auto;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Sub-category ── */
+    .category {
+      margin-bottom: 20px;
+    }
+
+    .category-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--rose);
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    /* ── Checklist grid ── */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .item {
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      user-select: none;
+    }
+
+    .item:hover {
+      border-color: var(--blush);
+      box-shadow: 0 3px 12px var(--shadow);
+    }
+
+    .item.checked {
+      background: #fff8f9;
+      border-color: var(--blush);
+    }
+
+    .item.checked .item-text {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--blush);
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--sand);
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      background: var(--white);
+    }
+
+    .item.checked .checkbox {
+      background: var(--rose);
+      border-color: var(--rose);
+    }
+
+    .item.checked .checkbox::after {
+      content: '✓';
+      color: white;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .item-text {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--charcoal);
+    }
+
+    .item-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    /* ── Priority tag ── */
+    .tag {
+      display: inline-block;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+      font-style: normal;
+    }
+
+    .tag-urgent { background: #fde8ea; color: var(--deep-rose); }
+    .tag-rec    { background: #e8f4fd; color: #2a6b9c; }
+
+    /* ── Info callout ── */
+    .callout {
+      background: linear-gradient(135deg, #fff0f2, #fdf6f0);
+      border-left: 4px solid var(--rose);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .callout strong { color: var(--deep-rose); }
+
+    /* ── Progress bar ── */
+    .progress-bar-wrap {
+      background: var(--sand);
+      border-radius: 8px;
+      height: 8px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--deep-rose), var(--rose));
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--sand);
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    footer span { color: var(--rose); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      header h1 em { font-size: 2.3rem; }
+      .checklist { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="logo-line">Toronto &nbsp;·&nbsp; Opening Checklist</p>
+  <h1><em>Velour</em> Beauty Studio</h1>
+  <p class="subtitle">Nails &nbsp;·&nbsp; Lashes &nbsp;·&nbsp; Threading</p>
+  <div class="badge-row">
+    <span class="badge">Toronto, ON</span>
+    <span class="badge">2026 Launch</span>
+    <span class="badge">Interactive Checklist</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro">
+    <p>Everything you need to open Velour Beauty Studio in Toronto — from permits to pedicure chairs. Click any item to mark it complete.</p>
+    <div class="progress-summary">
+      <div class="stat">
+        <div class="stat-num" id="total-count">0</div>
+        <div class="stat-label">Total Items</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="done-count">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="pct">0%</div>
+        <div class="stat-label">Progress</div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" style="max-width:360px; margin: 14px auto 0;">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1 — LICENCES & PERMITS
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <div>
+        <div class="section-title">Licences &amp; Permits</div>
+      </div>
+      <div class="section-count">Ontario &amp; Toronto</div>
+    </div>
+
+    <div class="callout">
+      <strong>Ontario Note:</strong> The Ontario College of Trades was dissolved in 2022, so esthetics, nail tech, and lash services are currently <strong>unregulated trades</strong> in Ontario — no provincial trade licence is required. However, municipal business licensing, public health approvals, and insurance are still mandatory.
+    </div>
+
+    <div class="category">
+      <div class="category-label">Business Registration</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Register business name with Ontario Business Registry <span class="tag tag-urgent">Required</span></div>
+            <div class="item-note">ontario.ca/businessregistry — ~$60 for sole prop / ~$300 for incorporation</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Obtain City of Toronto Business Licence <span class="tag tag-urgent">Required</span></div>
+            <div class="item-note">toronto.ca/services — Personal Service Establishment licence</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Register for HST/GST with CRA <span class="tag tag-urgent">Required</span></div>
+            <div class="item-note">Mandatory once revenue exceeds $30,000</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Register with WSIB (Workplace Safety &amp; Insurance Board)</div>
+            <div class="item-note">Required if hiring employees; optional for sole operators</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Set up CRA business account &amp; payroll deductions account</div>
+            <div class="item-note">Needed if you have employees or pay yourself a salary</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Public Health &amp; Safety</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Notify Toronto Public Health — Personal Service Settings <span class="tag tag-urgent">Required</span></div>
+            <div class="item-note">Required under Ontario's Health Protection and Promotion Act before opening</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Pass Toronto Public Health inspection of premises <span class="tag tag-urgent">Required</span></div>
+            <div class="item-note">Covers sterilization, sanitation, ventilation, and sharps disposal</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Develop written infection prevention &amp; control (IPAC) procedures</div>
+            <div class="item-note">Required by Toronto Public Health for all personal service settings</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Install proper ventilation / nail dust extraction system <span class="tag tag-urgent">Required</span></div>
+            <div class="item-note">Mandatory for nail services under OHSA and public health guidelines</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Arrange sharps (lancet/needle) disposal contract</div>
+            <div class="item-note">Required for any threading or skin-piercing tools</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Fire safety inspection — City of Toronto Fire Services</div>
+            <div class="item-note">Required before Certificate of Occupancy is issued</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Confirm zoning compliance for beauty studio use</div>
+            <div class="item-note">Verify with City of Toronto zoning bylaw — personal service uses</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Obtain sign permit (if installing exterior signage)</div>
+            <div class="item-note">City of Toronto Sign By-law applies to all exterior signs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Insurance</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Commercial General Liability Insurance (min. $2M) <span class="tag tag-urgent">Required</span></div>
+            <div class="item-note">Most landlords require proof before lease signing</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Professional Liability / Esthetics Malpractice Insurance</div>
+            <div class="item-note">Covers client injury/reaction claims for lashes, nails, threading</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Contents &amp; Business Interruption Insurance</div>
+            <div class="item-note">Protects equipment, stock, and lost revenue</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2 — TOOLS & EQUIPMENT
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💅</div>
+      <div>
+        <div class="section-title">Tools &amp; Equipment</div>
+      </div>
+      <div class="section-count">Nails · Lashes · Threading</div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Nail Station</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Nail manicure tables (with built-in dust collectors preferred)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Pedicure chairs / spa pedicure bowls</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Nail drill / e-file machine</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">UV / LED gel curing lamps (one per station)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Nail dust collector / ventilation fan for each table</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Nail tip display rack &amp; colour wall / polish display</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Autoclave sterilizer or approved hospital-grade disinfectant system</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Disposable files, buffers, nail forms, toe separators (bulk)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Nail implements: nippers, pushers, clippers, dotting tools</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Gel, acrylic, polygel, dip powder starter kits</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Nail art supplies (foils, stamping plates, brushes, rhinestones)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Cuticle oils, hand creams, base/top coats</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Lash Station</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Lash treatment bed / reclining chair</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Ring light or LED magnifying lamp</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Lash extension trays (classic, volume, hybrid)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Lash adhesive (sensitive, regular, fast-dry varieties)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Tweezers set (isolation, volume, curved)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Under-eye gel pads, micro brushes, lash wands</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Lash primer, cleanser, and sealant</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Adhesive stone / glue ring holders</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Nano mister or humidifier for adhesive curing</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Lash remover (cream &amp; gel)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Threading Station</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Reclining threading chair or adjustable treatment chair</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Well-lit mirror (full-face visibility)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">100% cotton threading thread (bulk spools)</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Antiseptic pre/post threading spray or gel</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Tweezers for stray hairs</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Aloe vera gel / soothing aftercare products</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Disposable headbands for clients</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">General Studio</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Reception desk &amp; waiting area seating</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Retail display shelving for aftercare products</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Salon trolleys / rolling carts for each station</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Wash station / utility sink with hot water</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Towel warmer &amp; supply of microfibre towels</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Sharps container &amp; biohazard waste bags</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Barbicide jars &amp; hospital-grade disinfectant</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">First aid kit</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Coat rack / client storage hooks</div></div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div><div class="item-text">Ambient lighting (mirrors with vanity lights recommended)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3 — SOFTWARE & SYSTEMS
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💻</div>
+      <div>
+        <div class="section-title">Software &amp; Systems</div>
+      </div>
+      <div class="section-count">Operations &amp; Marketing</div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Booking &amp; Point of Sale</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Online booking software <span class="tag tag-urgent">Essential</span></div>
+            <div class="item-note">Recommended: Fresha (free), Vagaro, GlossGenius, or Square Appointments</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">POS (Point of Sale) system &amp; card reader <span class="tag tag-urgent">Essential</span></div>
+            <div class="item-note">Square, Lightspeed, or built into booking software</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Set up service menu, pricing, and staff availability in booking system</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Configure automated appointment reminders (SMS / email)</div>
+            <div class="item-note">Reduces no-shows significantly</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Set up online deposit / cancellation policy</div>
+            <div class="item-note">Protects against last-minute cancellations</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Enable gift card / voucher sales through POS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Accounting &amp; Finance</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Open a dedicated business bank account <span class="tag tag-urgent">Essential</span></div>
+            <div class="item-note">Keep personal and business finances separate from day one</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Accounting software</div>
+            <div class="item-note">Wave (free, Canadian), QuickBooks, or FreshBooks</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Set up HST collection &amp; remittance schedule</div>
+            <div class="item-note">13% HST applies to most beauty services in Ontario</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Payroll software (if hiring staff)</div>
+            <div class="item-note">Wagepoint, Humi, or QuickBooks Payroll — all handle CRA remittances</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Set up business credit card for supply purchasing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Marketing &amp; Client Experience</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Set up Instagram &amp; TikTok business accounts <span class="tag tag-urgent">Essential</span></div>
+            <div class="item-note">Primary discovery channels for beauty studios in Toronto</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Create Google Business Profile (Maps listing) <span class="tag tag-urgent">Essential</span></div>
+            <div class="item-note">Drives local walk-in and search traffic</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Set up email marketing platform</div>
+            <div class="item-note">Mailchimp (free tier), Klaviyo, or built into booking software</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">List on Yelp, Facebook, and local Toronto directories</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Purchase business domain &amp; set up professional email</div>
+            <div class="item-note">e.g., hello@velourbeautystudio.com via Google Workspace or Zoho</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Design &amp; print branded business cards and menus</div>
+            <div class="item-note">Canva + local Toronto print shop, or Moo.com</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Plan a soft-launch / grand opening promo strategy</div>
+            <div class="item-note">Introductory pricing, influencer collaborations, friends &amp; family preview</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-label">Operations &amp; Compliance Tech</div>
+      <div class="checklist">
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Digital client intake / consent forms <span class="tag tag-rec">Recommended</span></div>
+            <div class="item-note">Jotform, Fresha built-in, or PracticeQ — covers allergy &amp; lash disclaimers</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Client notes / service history log in booking software</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Security camera system for studio</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Reliable high-speed internet (wired + WiFi for clients)</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Tablet or iPad at reception for check-in / payments</div>
+          </div>
+        </div>
+        <div class="item" onclick="toggle(this)">
+          <div class="checkbox"></div>
+          <div>
+            <div class="item-text">Cloud backup for client data &amp; business files</div>
+            <div class="item-note">Google Drive or iCloud — PIPEDA compliance for client data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Velour Beauty Studio &nbsp;·&nbsp; Toronto, ON &nbsp;·&nbsp; <span>Opening Checklist 2026</span></p>
+  <p style="margin-top:6px; font-size:0.7rem; opacity:0.6;">Information accurate as of 2026. Always verify current requirements with City of Toronto and Toronto Public Health.</p>
+</footer>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all   = document.querySelectorAll('.item');
+    const done  = document.querySelectorAll('.item.checked');
+    const pct   = all.length ? Math.round((done.length / all.length) * 100) : 0;
+
+    document.getElementById('total-count').textContent = all.length;
+    document.getElementById('done-count').textContent  = done.length;
+    document.getElementById('pct').textContent         = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  // Init count on load
+  updateProgress();
+</script>
+
+</body>
+</html>
